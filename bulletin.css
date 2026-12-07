@@ -1,0 +1,24 @@
+
+
+h1{
+    text-align: center;
+    display: block;
+    margin: 0 auto;
+    margin-top: 45px;
+    border: 1px solid rgb(255, 255, 255);
+    width: 80%;
+    padding: 12px;
+    border-radius: 40px;
+    box-shadow: 1px 1px 5px 1px #ab036a;
+    box-sizing: border-box;
+    font-family: ' cursive ,Courier New', Courier, monospace;
+    font-size: 43px;
+    word-spacing: 12px;
+    color: rgb(4, 7, 81);
+}
+
+ .form1{
+   margin: 0 auto;
+   max-width: 700px;
+ }
+

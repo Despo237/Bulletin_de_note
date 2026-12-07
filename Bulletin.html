@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="bulletin.css">
+</head>
+<body>
+     <!--Informations de l'éléve-->
+
+     <h1>Bulletin de note</h1>
+           <!----------------------------------Formulaire_éleve------------------------------------------------>
+
+  <form action="" method="post" class="form1">
+<div class="div1">
+    <fieldset>
+        <legend>Infos_éléves</legend>
+        <label for="nomEleve"> Nom de l'éléve: <input type="text" id="nomEleve" placeholder="Votre Nom"></label> <br>
+        <label for="prenomEleve"> Prénom de l'éléve: <input type="text" id="prenomEleve" placeholder="Votre Prénom"></label> <br>
+        <label for="dateNais"> Née le : <input type="date" id="dateNais"> à <select class="selectCity" name="city">
+            <option value="Bafoussam"> Bafoussam </option>
+            <option value="Garoua"> Garoua </option>
+            <option value="Bamenda"> Bamenda</option>
+            <option value="Maroua"> Maroua </option>
+            <option value="Adamawoua"> Adamawoua</option>
+            <option value="Buer">Buer</option>
+            <option value="Yaoundé"> Yaoundé </option>
+            <option value="Bertoua">Bertoua</option>
+            <option value="Douala">Douala</option>
+            <option value="Ebolowa"></option>
+
+        </select></label> <br>
+        <label for="Matricule"> Matricule :  <input type="text" id="matricule" placeholder="Matricule_éleve"></label> <br>
+        <label for="numeroparent"> Télephone parent : <input type="number" id="numeroparent" placeholder="Numero_parent"></label><br>
+        <label for="statutEleve"> Redoublant : <input type="radio" name="statusEleve" class="statusEleve">
+        Nouveau : <input type="radio" name="statusEvele" class="statusEleve" checked> </label> <br>
+     <label for="SexeEleve"> F : <input type="radio" name="SexeEleve" checked> 
+    M : <input type="radio" name="SexeEleve"></label><br>
+
+     <label for="classeEleve"> Niveau Scolaire : </label>
+     <select name="classeEleve" id="classeEleve">
+        <option value="6_ème">6 ème</option>
+        <option value="5_ème">5 ème</option>
+        <option value="4_ème">4 ème</option>
+        <option value="3_ème">3 ème</option>
+        <option value="2_nd_A">2 nd A</option>
+        <option value="2_nd_C">2 nd C</option>
+        <option value="1_er A">1 er A</option>
+        <option value="1_er C">1 er C</option>
+        <option value="1_er D">1 er D</option>
+        <option value="1_er E">1 er E</option>
+        <option value="1_er Ti">1 er TI</option>
+        <option value="Tle_A">Tle A</option>
+        <option value="Tle_C">Tle C</option>
+        <option value="Tle_D">Tle D</option>
+        <option value="Tle_E">Tle E</option>
+        <option value="Tle_Ti">Tle TI</option>
+
+     </select></label><br>
+     <button type="button"> Confirmez vos infomations</button>
+    </fieldset>
+  </div>
+  </form>  
+  
+      <!----------------------------------Bulletin_éleve------------------------------------------------>
+
+   <form action="" method="post">
+   <table border="1">
+     <thead>
+     <tr>
+       <th scope="col">Disciplines</th>
+       <th scope="col">Note</th>
+       <th scope="col">Coefficient</th>
+       <th scope="col">Total</th>
+     </tr>
+    </thead>    
+
+      <!-----------Colonne_des matières--------------------------->   
+         <tbody>
+    <tr><th scope="row">Anglais</th><td><input type="number" name="notes[anglais]" min="0" max="20" step="0.25" aria-label="Note en Anglais" placeholder="Note élève" class="noteE"></td><td><input type="number" name="coefficients[anglais]" min="0" step="0.5" max="10" aria-label="Coefficient en Anglais" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th scope="row">Chimie</th><td><input type="number" name="notes[chimie]" min="0" max="20" step="0.25" aria-label="Note en Chimie" placeholder="Note élève" class="noteE"></td><td> <input type="number"  name="Coefficient[Chimie]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th scope="row">Mathématique</th><td><input type="number" name="notes[mathematique]" min="0" max="20" step="0.25" aria-label="Note en Mathématique" placeholder="Note élève" class="noteE"></td><td> <input type="number"  name="Coefficient[mathematique]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th scope="row">Philosophie</th><td><input type="number" name="notes[philosophie]" min="0" max="20" step="0.25" aria-label="Note en Philosophie" placeholder="Note élève" class="noteE"></td> <td> <input type="number"  name="Coefficient[Philosophie]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th scope="row">Programmation</th><td><input type="number" name="notes[programmation]" min="0" max="20" step="0.25" aria-label="Note en Programmation" placeholder="Note élève" class="noteE"></td><td><input type="number"  name="Coefficient[Programmation]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th scope="row">SVTEEHB</th><td><input type="number" name="notes[svteehb]" min="0" max="20" step="0.25" aria-label="Note en SVTEEHB" placeholder="Note élève" class="noteE"></td><td> <input type="number"  name="Coefficient[SVTEEHB]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th scope="row">Physique</th><td><input type="number" name="notes[physique]" min="0" max="20" step="0.25" aria-label="Note en Physique" placeholder="Note élève" class="noteE"></td><td> <input type="number"  name="Coefficient[Physique]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th scope="row">Littérature</th><td><input type="number" name="notes[litterature]" min="0" max="20" step="0.25" aria-label="Note en Littérature" placeholder="Note élève" class="noteE"></td><td> <input type="number"  name="Coefficient[Litterature]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th scope="row">EPS</th><td><input type="number" name="notes[eps]" min="0" max="20" step="0.25" aria-label="Note en EPS" placeholder="Note élève" class="noteE"></td><td><input type="number"  name="Coefficient[mathematique]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th scope="row">Langue</th><td><input type="number" name="notes[langue]" min="0" max="20" step="0.25" aria-label="Note en Langue" placeholder="Note élève" class="noteE"></td><td><input type="number"  name="Coefficient[Langue]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr> 
+    <tr><th scope="row">Réseaux &amp; Internet</th><td><input type="number" name="notes[reseaux_internet]" min="0" max="20" step="0.25" aria-label="Note en Réseaux et Internet" placeholder="Note élève" class="noteE"></td><td> <input type="number"  name="Coefficient[Reseaux]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th scope="row">Système d'information</th><td><input type="number" name="notes[systeme_information]" min="0" max="20" step="0.25" aria-label="Note en Système d'information" placeholder="Note élève" class="noteE"></td><td> <input type="number"  name="Coefficient[SI]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th scope="row">Géographie</th><td><input type="number" name="notes[geographie]" min="0" max="20" step="0.25" aria-label="Note en Géographie" placeholder="Note élève" class="noteE"></td><td>  <input type="number"  name="Coefficient[Geophaphie]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th scope="row">ECM</th><td><input type="number" name="notes[ecm]" min="0" max="20" step="0.25" aria-label="Note en ECM" placeholder="Note élève" class="noteE"></td><td> <input type="number"  name="Coefficient[ECM]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th scope="row">TM</th><td><input type="number" name="notes[tm]" min="0" max="20" step="0.25" aria-label="Note en TM" placeholder="Note élève" class="noteE"></td> <td><input type="number"  name="Coefficient[TM]"  min="0" step="0.5" max="10" placeholder="Coefficient" class="coefE"></td><td></td></tr>
+    <tr><th> Total notes</th> <td colspan="3"></td> </tr>
+    <tr> <th>Total Coeffcient </th> <td colspan="3"></td></tr>
+    <tr><th>Moyenne Obtenue</th> <td colspan="3"></td></tr>
+  </tbody>
+   
+        
+   </table> 
+   </form>
+  
+</body>
+</html>
