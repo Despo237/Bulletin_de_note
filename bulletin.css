@@ -1,24 +1,193 @@
 
 
-h1{
-    text-align: center;
-    display: block;
-    margin: 0 auto;
-    margin-top: 45px;
-    border: 1px solid rgb(255, 255, 255);
-    width: 80%;
-    padding: 12px;
-    border-radius: 40px;
-    box-shadow: 1px 1px 5px 1px #ab036a;
+* {
     box-sizing: border-box;
-    font-family: ' cursive ,Courier New', Courier, monospace;
-    font-size: 43px;
-    word-spacing: 12px;
-    color: rgb(4, 7, 81);
 }
 
- .form1{
-   margin: 0 auto;
-   max-width: 700px;
- }
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #dbe3f0;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 20px 60px;
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, #e0e7ff 0, transparent 35%),
+        linear-gradient(135deg, #f8fafc, #eef2ff);
+}
+
+h1 {
+    width: min(760px, 100%);
+    margin: 0 auto 30px;
+    padding: 18px 24px;
+    text-align: center;
+    color: var(--primary-dark);
+    border: 1px solid rgba(79, 70, 229, 0.18);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 12px 30px rgba(79, 70, 229, 0.12);
+    font-size: clamp(28px, 5vw, 42px);
+    letter-spacing: 1px;
+}
+
+.form1,
+.grades-form {
+    width: min(760px, 100%);
+    margin: 0 auto 30px;
+}
+
+.div1 {
+    width: 100%;
+}
+
+fieldset {
+    width: 100%;
+    margin: 0;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: 0 16px 40px rgba(30, 41, 59, 0.1);
+}
+
+legend {
+    padding: 6px 14px;
+    color: var(--primary-dark);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.form1 label {
+    display: block;
+    margin-bottom: 16px;
+    color: #334155;
+    font-weight: 600;
+}
+
+input,
+select,
+button {
+    font: inherit;
+}
+
+.form1 input[type="text"],
+.form1 input[type="date"],
+.form1 input[type="number"],
+.form1 select {
+    width: 100%;
+    height: 44px;
+    margin-top: 7px;
+    padding: 9px 12px;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.form1 input:focus,
+.form1 select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+.form1 input[type="radio"] {
+    margin: 0 6px 0 12px;
+    accent-color: var(--primary);
+}
+
+.form1 button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px 18px;
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    background: var(--primary);
+    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.22);
+    cursor: pointer;
+    font-weight: 700;
+    transition: background 160ms ease, transform 160ms ease;
+}
+
+.form1 button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.grades-form {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 16px 40px rgba(30, 41, 59, 0.1);
+}
+
+.grades-form table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+}
+
+.grades-form th,
+.grades-form td {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.grades-form thead th {
+    color: #fff;
+    background: var(--primary);
+}
+
+.grades-form tbody th {
+    text-align: left;
+    background: #f8fafc;
+}
+
+.grades-form tbody tr:nth-child(even) td {
+    background: #fbfcff;
+}
+
+.noteE,
+.coefE {
+    width: 100%;
+    min-width: 90px;
+    height: 38px;
+    padding: 7px 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+}
+
+.noteE:focus,
+.coefE:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px 40px;
+    }
+
+    fieldset {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    .form1 input[type="radio"] {
+        margin-left: 8px;
+    }
+}
 
