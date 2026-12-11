@@ -191,3 +191,14 @@ button {
     }
 }
 
+#totalNotes,
+#totalCeof,
+#moyenneObte {
+   color: var(--surface);
+  
+} 
+#totalNotes th,
+#totalCeof th,#totalCeof th,#moyenneObte th{
+    font-weight: 700;
+    background: var(--primary);
+}
