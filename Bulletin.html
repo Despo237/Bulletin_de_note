@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="bulletin.css">
+    <script src="bulletin.js" defer></script>
 </head>
 <body>
      <!--Informations de l'éléve-->
@@ -16,9 +17,9 @@
 <div class="div1">
     <fieldset>
         <legend>Infos_éléves</legend>
-        <label for="nomEleve"> Nom de l'éléve: <input type="text" id="nomEleve" placeholder="Votre Nom"></label> <br>
-        <label for="prenomEleve"> Prénom de l'éléve: <input type="text" id="prenomEleve" placeholder="Votre Prénom"></label> <br>
-        <label for="dateNais"> Née le : <input type="date" id="dateNais"> à <select class="selectCity" name="city">
+        <label for="nomEleve"> Nom de l'éléve: <input type="text" id="nomEleve" placeholder="Votre Nom" name="nom"></label> <br>
+        <label for="prenomEleve"> Prénom de l'éléve: <input type="text" id="prenomEleve" placeholder="Votre Prénom" name="prenom"></label> <br>
+        <label for="dateNais"> Née le : <input type="date" id="dateNais" name="dateNais"> à <select class="selectCity" name="city">
             <option value="Bafoussam"> Bafoussam </option>
             <option value="Garoua"> Garoua </option>
             <option value="Bamenda"> Bamenda</option>
@@ -31,12 +32,12 @@
             <option value="Ebolowa"></option>
 
         </select></label> <br>
-        <label for="Matricule"> Matricule :  <input type="text" id="matricule" placeholder="Matricule_éleve"></label> <br>
-        <label for="numeroparent"> Télephone parent : <input type="number" id="numeroparent" placeholder="Numero_parent"></label><br>
-        <label for="statutEleve"> Redoublant : <input type="radio" name="statusEleve" class="statusEleve">
-        Nouveau : <input type="radio" name="statusEvele" class="statusEleve" checked> </label> <br>
-     <label for="SexeEleve">Sexe   F : <input type="radio" name="SexeEleve" checked> 
-    M : <input type="radio" name="SexeEleve"></label><br>
+        <label for="Matricule"> Matricule :  <input type="text" id="matricule" placeholder="Matricule_éleve" name="Matricule"></label> <br>
+        <label for="numeroparent"> Télephone parent : <input type="number" id="numeroparent" placeholder="Numero_parent" name="Numero_parent"></label><br>
+        <label> Redoublant : <input type="radio" name="statutEleve" value="redoublant" class="statusEleve">
+        Nouveau : <input type="radio" name="statutEleve" value="nouveau" class="statusEleve" checked> </label> <br>
+     <label>Sexe   F : <input type="radio" name="sexeEleve" value="F" checked> 
+    M : <input type="radio" name="sexeEleve" value="M"></label><br>
 
      <label for="classeEleve"> Niveau Scolaire : </label>
      <select name="classeEleve" id="classeEleve">
@@ -58,7 +59,7 @@
         <option value="Tle_Ti">Tle TI</option>
 
      </select></label><br>
-     <button type="button"> Confirmez vos infomations</button>
+     <button type="button" id="bouton1"> Confirmez vos infomations</button>
     </fieldset>
   </div>
   </form>  
@@ -97,9 +98,9 @@
     <tr id="totalCeof"> <th>Total Coeffcient </th> <td colspan="3"></td></tr>
     <tr id="moyenneObte"><th>Moyenne Obtenue</th> <td colspan="3"></td></tr>
   </tbody>
-   
-        
    </table> 
+
+    <button type="button" id="bouton2">Calculer la moyenne</button>
    </form>
   
 </body>
