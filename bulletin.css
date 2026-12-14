@@ -130,15 +130,11 @@ button {
     box-shadow: 0 8px 18px rgba(55, 48, 163, 0.22);
     cursor: pointer;
     font-weight: 700;
-    transition: background 160ms ease, transform 160ms ease;
-    transition: transform 3 ease ;
+    transition: background  3s;
+    font-size: 26px;
 }
 #bouton2:hover {
-    background: var(--primary-dark);
-    transform: translateY(-1px);
-    transform: scale(1.1);
-    ;
-  
+     background: var(--primary-dark);
 }
 
 .form1 button  {
@@ -212,6 +208,13 @@ button {
 .coefE:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.coefE::placeholder{
+    color: rgb(150, 112, 84);
+}
+.noteE::placeholder{
+    color: rgb(150, 112, 84);
 }
 
 @media (max-width: 600px) {

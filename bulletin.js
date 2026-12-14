@@ -2,6 +2,10 @@
  // Declaration de nos variables
 const form1 = document.querySelector(".form1");
 const bouton1 = document.querySelector("#bouton1");
+const bouton2 = document.getElementById("bouton2");
+const form2 = document.querySelector(".grades-form");
+const notes = document.querySelectorAll(".noteE");
+const coefficients = document.querySelectorAll(".coefE");
 
 function verificationChampDeSaisir(champ) {
    // On regarde si le champ a un message d'erreur deja present 
@@ -61,5 +65,61 @@ bouton1.addEventListener("click", () => {
   // Si le formulaire est valide, on peut récupérer les données du formulaire et les afficher dans la console
   const donnees = Object.fromEntries(new FormData(form1));
   console.log(donnees);
+});
+
+// On ajoute un écouteur d'événement sur le bouton pour réinitialiser le formulaire et les messages d'erreur
+bouton2.addEventListener("click", () => {
+ // On recupère tous les champs du formulaire
+const champs = form2.querySelectorAll("input, select");
+  // On réinitialise un variable pour savoir si le formulaire est valide ou non
+  let formulairevalide = true;
+
+  // On parcourt tous les champs et on retire la classe "champ-invalide" et le message d'erreur si il existe
+  champs.forEach(champ =>  { 
+    if(!verificationChampDeSaisir(champ)) {
+      // Si un champ est invalide, on met formulaireValide à false
+      formulairevalide = false;
+    }
+  })
+  // Si le formulaire n'est pas valide, on ne fait rien et on retourne
+  if (!formulairevalide) {
+    return;
+  }
+  
+  // et on récupère les données du formulaire et on les affiche dans la console
+ const data1 = Object.fromEntries(new FormData(form2));
+ console.log(data1);
+});
+
+// Affiche les consignes dans chaque champ de note lorsqu'il reçoit le focus
+notes.forEach((note) => {
+  note.addEventListener("focus", () => {
+    note.placeholder = "Saisir une note de 0 à 20";
+  });
+
+  note.addEventListener("blur", () => {
+    note.placeholder = "Note élève";
+  });
+});
+
+// Maintient les notes dans l'intervalle de 0 à 20
+notes.forEach((note) => {
+  note.addEventListener("input", () => {
+    if (note.value === "") return;
+
+    const nombre = parseFloat(note.value);
+    if (nombre > 20) note.value = "20";
+    if (nombre < 0) note.value = "0";
+  });
+});
+
+coefficients.forEach((coefficient) => {
+  coefficient.addEventListener("input", () => {
+    if (coefficient.value === "") return;
+
+    const nombre = parseFloat(coefficient.value);
+    if (nombre > 10) coefficient.value = "10";
+    if (nombre < 0) coefficient.value = "0";
+  });
 });
 
