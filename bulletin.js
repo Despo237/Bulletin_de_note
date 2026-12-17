@@ -123,3 +123,57 @@ coefficients.forEach((coefficient) => {
   });
 });
 
+// Calcule le produit note × coefficient et l'affiche dans la cellule Total de la même ligne.
+document.querySelectorAll(".totalColonne").forEach((celluleTotal) => {
+  // La cellule Total et les champs Note/Coefficient sont dans la même ligne du tableau.
+  const ligne = celluleTotal.closest("tr");
+
+  if (!ligne) {
+    console.error("La cellule Total doit se trouver dans une ligne de tableau (<tr>).");
+    return;
+  }
+
+  const note = ligne.querySelector(".noteE");
+  const coefficient = ligne.querySelector(".coefE");
+
+  if (!note || !coefficient) {
+    console.error("Cette ligne doit contenir un champ Note et un champ Coefficient.");
+    return;
+  }
+
+  // Colore la note et son Total selon le seuil de réussite de 10/20.
+  function mettreAJourCouleurs() {
+    if (note.value === "") {
+      note.classList.remove("noteInferieurA10", "noteSuperieurOuEgalA10");
+      celluleTotal.classList.remove("noteInferieurA10", "noteSuperieurOuEgalA10");
+      return;
+    }
+
+    const noteInferieureA10 = Number(note.value) < 10;
+
+    note.classList.toggle("noteInferieurA10", noteInferieureA10);
+    note.classList.toggle("noteSuperieurOuEgalA10", !noteInferieureA10);
+    celluleTotal.classList.toggle("noteInferieurA10", noteInferieureA10);
+    celluleTotal.classList.toggle("noteSuperieurOuEgalA10", !noteInferieureA10);
+  }
+
+  // Laisse la cellule vide tant que la note ou le coefficient n'est pas renseigné.
+  function calculerTotal() {
+    mettreAJourCouleurs();
+
+    if (note.value === "" || coefficient.value === "") {
+      celluleTotal.textContent = "";
+      return;
+    }
+
+    celluleTotal.textContent = String(Number(note.value) * Number(coefficient.value));
+  }
+
+  // Recalcule le total à chaque modification de la note ou du coefficient.
+  note.addEventListener("input", calculerTotal);
+  coefficient.addEventListener("input", calculerTotal);
+
+  // Calcule aussi le total dès le chargement si les champs sont déjà remplis.
+  calculerTotal();
+});
+
