@@ -243,11 +243,27 @@ button {
 #totalNotes,
 #totalCeof,
 #moyenneObte {
-   color: var(--surface);
-  
+    color: var(--text);
 } 
+
 #totalNotes th,
-#totalCeof th,#totalCeof th,#moyenneObte th{
+#totalCeof th,
+#moyenneObte th {
+    color: #fff;
     font-weight: 700;
     background: var(--primary);
+}
+
+/* Affiche une moyenne inférieure à 10 dans une cellule rouge clair. */
+#moyenneObte td.noteInferieurA10 {
+    background-color: #f5c2c7; /* Fond rouge clair. */
+    border: 1px solid #dc3545; /* Bordure rouge assortie. */
+    color: #842029; /* Texte foncé pour rester lisible. */
+}
+
+/* Affiche une moyenne égale ou supérieure à 10 dans une cellule verte claire. */
+#moyenneObte td.noteSuperieurOuEgalA10 {
+    background-color: #d1e7dd; /* Fond vert clair. */
+    border: 1px solid #198754; /* Bordure verte assortie. */
+    color: #0f5132; /* Texte foncé pour rester lisible. */
 }

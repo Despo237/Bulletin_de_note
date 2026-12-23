@@ -67,29 +67,49 @@ bouton1.addEventListener("click", () => {
   console.log(donnees);
 });
 
-// On ajoute un écouteur d'événement sur le bouton pour réinitialiser le formulaire et les messages d'erreur
-bouton2.addEventListener("click", () => {
- // On recupère tous les champs du formulaire
-const champs = form2.querySelectorAll("input, select");
-  // On réinitialise un variable pour savoir si le formulaire est valide ou non
-  let formulairevalide = true;
+function mettreAJourResume() {
+  let sommeTotale = 0;
+  let sommeCoefficients = 0;
 
-  // On parcourt tous les champs et on retire la classe "champ-invalide" et le message d'erreur si il existe
-  champs.forEach(champ =>  { 
-    if(!verificationChampDeSaisir(champ)) {
-      // Si un champ est invalide, on met formulaireValide à false
-      formulairevalide = false;
-    }
-  })
-  // Si le formulaire n'est pas valide, on ne fait rien et on retourne
-  if (!formulairevalide) {
-    return;
+  notes.forEach((note, index) => {
+    const coefficient = coefficients[index];
+    const valeurNote = note.value === "" ? 0 : Number(note.value);
+    const valeurCoefficient =
+      coefficient.value === "" ? 0 : Number(coefficient.value);
+
+    sommeTotale += valeurNote * valeurCoefficient;
+    sommeCoefficients += valeurCoefficient;
+  });
+
+  document.querySelector("#totalNotes td").textContent =
+    String(Number(sommeTotale.toFixed(2)));
+  document.querySelector("#totalCeof td").textContent =
+    String(Number(sommeCoefficients.toFixed(2)));
+
+  const celluleMoyenne = document.querySelector("#moyenneObte td");
+  if (sommeCoefficients === 0) {
+    celluleMoyenne.textContent = "Impossible de calculer la moyenne : le total des coefficients est nul.";
+    // Retire une ancienne couleur si les coefficients deviennent tous nuls.
+    celluleMoyenne.classList.remove("noteInferieurA10", "noteSuperieurOuEgalA10");
+  } else {
+    const nomEleve = document.querySelector("#nomEleve").value.trim();
+    const moyenne = Number((sommeTotale / sommeCoefficients).toFixed(2));
+    const messageMoyenne = nomEleve
+      ? `La moyenne de ${nomEleve.toLocaleUpperCase("fr-FR")} est ${moyenne}.`
+      : `La moyenne obtenue est ${moyenne}.`;
+
+    celluleMoyenne.textContent = messageMoyenne;
+    // Vérifie si la moyenne est en dessous du seuil de réussite de 10/20.
+    const moyenneInferieureA10 = moyenne < 10;
+    // Colore la cellule en rouge clair si la moyenne est inférieure à 10.
+    celluleMoyenne.classList.toggle("noteInferieurA10", moyenneInferieureA10);
+    // Colore la cellule en vert clair si la moyenne est égale ou supérieure à 10.
+    celluleMoyenne.classList.toggle("noteSuperieurOuEgalA10", !moyenneInferieureA10);
   }
-  
-  // et on récupère les données du formulaire et on les affiche dans la console
- const data1 = Object.fromEntries(new FormData(form2));
- console.log(data1);
-});
+}
+
+bouton2.addEventListener("click", mettreAJourResume);
+document.querySelector("#nomEleve").addEventListener("input", mettreAJourResume);
 
 // Affiche les consignes dans chaque champ de note lorsqu'il reçoit le focus
 notes.forEach((note) => {
@@ -163,10 +183,13 @@ document.querySelectorAll(".totalColonne").forEach((celluleTotal) => {
 
     if (note.value === "" || coefficient.value === "") {
       celluleTotal.textContent = "";
-      return;
+    } else {
+      celluleTotal.textContent = String(
+        Number((Number(note.value) * Number(coefficient.value)).toFixed(2))
+      );
     }
 
-    celluleTotal.textContent = String(Number(note.value) * Number(coefficient.value));
+    mettreAJourResume();
   }
 
   // Recalcule le total à chaque modification de la note ou du coefficient.
@@ -176,4 +199,6 @@ document.querySelectorAll(".totalColonne").forEach((celluleTotal) => {
   // Calcule aussi le total dès le chargement si les champs sont déjà remplis.
   calculerTotal();
 });
+
+mettreAJourResume();
 
